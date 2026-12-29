@@ -267,7 +267,7 @@ cv.addEventListener('wheel', e => { e.preventDefault(); fly = null; if (S.inside
 const pt = new Map(); let moved = 0, gap = 0; const ray = new T.Raycaster();
 cv.addEventListener('pointerdown', e => { if (!S.inside) return; pt.set(e.pointerId, [e.clientX, e.clientY]); if (!locked()) cv.setPointerCapture(e.pointerId); moved = 0; gap = 0; });
 cv.addEventListener('pointermove', e => { const o = pt.get(e.pointerId); if (!S.inside || !o) return; const dx = e.clientX - o[0], dy = e.clientY - o[1]; pt.set(e.pointerId, [e.clientX, e.clientY]); moved += Math.abs(dx) + Math.abs(dy);
-  if (pt.size === 2) { const [a, b] = [...pt.values()], g = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) zoom(gap / g); gap = g; return; } turn(dx, dy, 1); });
+  if (pt.size === 2) { const [a, b] = [...pt.values()], g = Math.hypot(a[0] - b[0], a[1] - b[1]); if (gap) zoom(gap / g); gap = g; return; } turn(dx, dy, e.pointerType === 'touch' ? -1 : 1); });
 function turn(dx, dy, sgn) { const k = cam.fov / 72 * .0042 * sgn; yaw += dx * k; pitch = T.MathUtils.clamp(pitch + dy * k, -1.45, 1.45); if (dx || dy) moved_(); }
 document.addEventListener('mousemove', e => { if (document.pointerLockElement === cv) turn(T.MathUtils.clamp(e.movementX, -90, 90), T.MathUtils.clamp(e.movementY, -90, 90), -.62); });
 document.addEventListener('pointerlockchange', () => { if (S.shot) { ui(); if (locked()) $('#hint').textContent = 'Mouse looks around. W A S D walks, Shift is faster. ' + (isFull() && !escOurs ? 'Click to free the mouse and stay in full screen.' : 'Click or press Esc to free the mouse.'); } if (!locked()) { if (!freed) lostAt = performance.now(); freed = false; kept_(); } });
