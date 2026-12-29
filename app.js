@@ -118,7 +118,7 @@ function rank(force) {
   X.forEach((p, i) => { const u = p.m.material.uniforms, o = X.slice(0, i).filter(q => q.l === p.l && q.out === p.out).sort((a, b) => far(a, p) - far(b, p)).slice(0, NEAR); u.count.value = o.length; o.forEach((q, k) => { u.over.value[k].copy(q.r.pm); u.row.value[k] = q.r.row; }); });
 }
 function shut() { if (!D) return; quit(); for (const { m } of parts) { m.geometry.dispose(); m.material.dispose(); } D.atlas.dispose(); D.sees?.dispose(); for (const p of kept.values()) p.then(t => { t.dispose(); t.image?.close?.(); }).catch(() => 0); kept.clear(); scene.remove(root); parts = []; rooms = []; shots = []; label = []; D = null; U.uPhoto.value = blank; }
-function close() { opening++; shut(); document.body.classList.remove('open', 'wide', 'bare'); document.title = '12 homes in 3D'; held = false; if (isFull()) { own = true; document.exitFullscreen(); } }
+function close() { opening++; shut(); document.body.classList.remove('open', 'wide', 'bare'); document.title = '14 homes in 3D'; held = false; if (isFull()) { own = true; document.exitFullscreen(); } }
 
 const multi = () => floorY.length > 1;
 function stageSet() {
