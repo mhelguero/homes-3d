@@ -28,4 +28,5 @@ const many = L => { for (const n of [$('header'), $('ol'), $('#map')]) n.hidden 
   for (const h of L) { const li = el('li', ''), b = el('button', ''), s = el('span', h.address); b.append(el('span', h.no, { className: 'n' }), s); b.onclick = () => { m.setView(h.at, 15, { animate: false }); h.pin.openPopup(); }; li.append(b, el('small', h.map.split(', ').slice(-2).join(', ') + '. ' + h.price + ', ' + h.facts), links(h)); $('ol').append(li); } };
 const L_ = window.L; fetch('homes.json').then(r => r.json()).then(all => { const v = location.hash.slice(1), go = v.match(/^go-(\d+)$/), pick = v.split('-').map(i => all.find(h => h.id === i)).filter(Boolean); const h = go && all.find(h => h.id === go[1]); h ? one(h) : many(pick.length ? pick : all); }).catch(() => { $('#go').hidden = false; $('#go').textContent = 'The homes could not be loaded. Check your connection and open the link again.'; });
 addEventListener('hashchange', () => location.reload());
-}</script></body></html>
+}</script><script>if('serviceWorker' in navigator)addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}))</script>
+</body></html>
