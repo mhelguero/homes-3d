@@ -1,0 +1,30 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow"><title>Homes on the map</title><link rel="stylesheet" href="leaflet/leaflet.css">
+<style>
+:root{color-scheme:light;--ink:#2a1c17;--soft:#6d5c55;--hot:#9c4a2b;--line:#e2d5cd}*{box-sizing:border-box}
+body{margin:0;height:100dvh;font:16px/1.4 system-ui,sans-serif;color:var(--ink);background:#fff;display:grid;grid-template:auto minmax(0,1fr)/360px minmax(0,1fr)}
+header{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:8px 14px;border-bottom:1px solid var(--line)}h1{font-size:19px;margin:0;flex:1}
+button,.b{font:inherit;font-weight:500;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--soft);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}.b.main,#all{background:var(--hot);border-color:var(--hot);color:#fff}
+ol{list-style:none;margin:0;padding:0;overflow-y:auto;border-right:1px solid var(--line)}li{padding:10px 14px;border-bottom:1px solid var(--line)}li>button{border:0;padding:0;min-height:0;text-align:left;gap:10px;font-weight:600;width:100%;background:none}p{margin:2px 0}small{color:var(--soft);font-size:14px;display:block}.links{display:flex;gap:18px}a{color:var(--hot)}.links a{padding:8px 0;font-weight:500}
+.n{flex:none;display:grid;place-items:center;min-width:28px;height:28px;padding:0 7px;border-radius:14px;background:var(--hot);color:#fff;font:600 14px/1 system-ui,sans-serif}.pin{background:none;border:0}.pin .n{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid #fff;box-shadow:0 1px 5px #0007;white-space:nowrap;min-width:32px;height:32px;border-radius:16px}
+.leaflet-popup-content{font-size:15px;margin:12px 14px}.leaflet-popup-content p+p{margin-top:12px}#go{grid-column:1/-1;padding:40px 20px;text-align:center}#go .b{margin:6px}[hidden]{display:none!important}
+@media(max-width:760px){body{grid-template:auto minmax(0,58fr) minmax(0,42fr)/minmax(0,1fr)}#map{grid-row:2}ol{grid-row:3;border:0;border-top:1px solid var(--line)}h1{font-size:17px}}
+</style></head><body>
+<header hidden><h1 id="t">Homes on the map</h1><button id="all">Show all</button></header><ol hidden></ol><div id="map" hidden aria-label="Map of the homes"></div><main id="go" hidden></main>
+<script src="leaflet/leaflet.js"></script><script>{
+// #go-ID opens one home in the phone's own maps app. #ID-ID-ID (or nothing, for every home) shows them together
+const $ = s => document.querySelector(s), ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || /Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1;
+const el = (t, x, a = {}) => Object.assign(document.createElement(t), { textContent: x }, a);
+const apple = h => 'https://maps.apple.com/?q=' + encodeURIComponent(h.map), google = h => 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(h.map), mine = h => ios ? apple(h) : google(h);
+const one = h => { const g = $('#go'); g.hidden = false; g.append(el('h1', h.address), el('p', h.map)); const a = el('a', 'Open in Apple Maps', { href: apple(h), className: 'b' }), b = el('a', 'Open in Google Maps', { href: google(h), className: 'b' }); (ios ? a : b).classList.add('main'); g.append(...(ios ? [a, b] : [b, a]));
+  if (ios) location.href = 'maps://?q=' + encodeURIComponent(h.map); else location.replace(google(h)); };
+const many = L => { for (const n of [$('header'), $('ol'), $('#map')]) n.hidden = false; $('#t').textContent = L.length === 1 ? L[0].address : L.length + ' homes around Bryan and College Station'; const phone = matchMedia('(max-width:760px)').matches;
+  const m = window.map = L_.map('map'); L_.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', { maxZoom: 19, attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>' }).addTo(m);
+  const links = h => { const d = el('span', '', { className: 'links' }); d.append(el('a', ios ? 'Apple Maps' : 'Google Maps', { href: mine(h), target: '_blank', rel: 'noopener' }), el('a', '3D model', { href: './#h-' + h.id })); return d; };
+  const spots = new Map(); L.forEach((h, i) => { h.no = i + 1; const k = h.at.join(); spots.has(k) ? spots.get(k).push(h) : spots.set(k, [h]); }); const fit = () => { m.closePopup(); m.fitBounds(L.map(h => h.at), { padding: [44, 44], maxZoom: 16 }); }; fit(); $('#all').onclick = fit;
+  for (const S of spots.values()) { const box = el('div', ''); for (const h of S) { const p = el('p', ''); p.append(el('b', h.no + '. ' + h.address), el('small', h.price + ', ' + h.facts), links(h)); box.append(p); }
+    const k = L_.marker(S[0].at, { icon: L_.divIcon({ className: 'pin', iconSize: [48, 40], html: `<span class="n">${S.map(h => h.no).join(' & ')}</span>` }), title: S.map(h => h.address).join(' and '), alt: S.map(h => h.address).join(' and ') }).bindPopup(box, { offset: [0, -10], minWidth: 210 }).addTo(m); for (const h of S) h.pin = k; }
+  for (const h of L) { const li = el('li', ''), b = el('button', ''), s = el('span', h.address); b.append(el('span', h.no, { className: 'n' }), s); b.onclick = () => { m.setView(h.at, 15, { animate: false }); h.pin.openPopup(); }; li.append(b, el('small', h.map.split(', ').slice(-2).join(', ') + '. ' + h.price + ', ' + h.facts), links(h)); $('ol').append(li); } };
+const L_ = window.L; fetch('homes.json').then(r => r.json()).then(all => { const v = location.hash.slice(1), go = v.match(/^go-(\d+)$/), pick = v.split('-').map(i => all.find(h => h.id === i)).filter(Boolean); const h = go && all.find(h => h.id === go[1]); h ? one(h) : many(pick.length ? pick : all); }).catch(() => { $('#go').hidden = false; $('#go').textContent = 'The homes could not be loaded. Check your connection and open the link again.'; });
+addEventListener('hashchange', () => location.reload());
+}</script></body></html>
