@@ -3,14 +3,14 @@
 <style>
 :root{color-scheme:light;--ink:#2a1c17;--soft:#6d5c55;--hot:#9c4a2b;--line:#e2d5cd}*{box-sizing:border-box}
 body{margin:0;height:100dvh;font:16px/1.4 system-ui,sans-serif;color:var(--ink);background:#fff;display:grid;grid-template:auto minmax(0,1fr)/360px minmax(0,1fr)}
-header{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:8px 14px;border-bottom:1px solid var(--line)}h1{font-size:19px;margin:0;flex:1}
+header{grid-column:1/-1;display:flex;align-items:center;gap:12px;padding:8px 14px;border-bottom:1px solid var(--line)}h1{font-size:19px;margin:0;flex:1}#home{display:inline-flex;align-items:center;min-height:44px;flex:none}
 button,.b{font:inherit;font-weight:500;min-height:44px;padding:8px 14px;border-radius:8px;border:1px solid var(--soft);background:#fff;color:var(--ink);cursor:pointer;display:inline-flex;align-items:center;text-decoration:none}.b.main,#all{background:var(--hot);border-color:var(--hot);color:#fff}
 ol{list-style:none;margin:0;padding:0;overflow-y:auto;border-right:1px solid var(--line)}li{padding:10px 14px;border-bottom:1px solid var(--line)}li>button{border:0;padding:0;min-height:0;text-align:left;gap:10px;font-weight:600;width:100%;background:none}p{margin:2px 0}small{color:var(--soft);font-size:14px;display:block}.links{display:flex;gap:18px}a{color:var(--hot)}.links a{padding:8px 0;font-weight:500}
 .n{flex:none;display:grid;place-items:center;min-width:28px;height:28px;padding:0 7px;border-radius:14px;background:var(--hot);color:#fff;font:600 14px/1 system-ui,sans-serif}.pin{background:none;border:0}.pin .n{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);border:2px solid #fff;box-shadow:0 1px 5px #0007;white-space:nowrap;min-width:32px;height:32px;border-radius:16px}
 .leaflet-popup-content{font-size:15px;margin:12px 14px}.leaflet-popup-content p+p{margin-top:12px}#go{grid-column:1/-1;padding:40px 20px;text-align:center}#go .b{margin:6px}[hidden]{display:none!important}
 @media(max-width:760px){body{grid-template:auto minmax(0,58fr) minmax(0,42fr)/minmax(0,1fr)}#map{grid-row:2}ol{grid-row:3;border:0;border-top:1px solid var(--line)}h1{font-size:17px}}
 </style></head><body>
-<header hidden><h1 id="t">Homes on the map</h1><button id="all">Show all</button></header><ol hidden></ol><div id="map" hidden aria-label="Map of the homes"></div><main id="go" hidden></main>
+<header hidden><a id="home" href="./">‹ All homes</a><h1 id="t">Homes on the map</h1><button id="all">Show all</button></header><ol hidden></ol><div id="map" hidden aria-label="Map of the homes"></div><main id="go" hidden></main>
 <script src="leaflet/leaflet.js"></script><script>{
 // #go-ID opens one home in the phone's own maps app. #ID-ID-ID (or nothing, for every home) shows them together
 const $ = s => document.querySelector(s), ios = /iPhone|iPad|iPod/.test(navigator.userAgent) || /Mac/.test(navigator.platform) && navigator.maxTouchPoints > 1;
