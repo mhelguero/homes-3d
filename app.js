@@ -97,7 +97,7 @@ function build(d, atlas) {
 const url = (id, f) => `./h/${id}/${f}`;
 async function open(id) {
   const info = list.find(h => h.id === id), mine = ++opening; if (!info) return close(); shut();
-  document.body.classList.add('open'); if (phone()) { bare(true); wantFull = !isFull() && !!document.fullscreenEnabled; } $('#name').textContent = info.address; $('#facts').textContent = `${info.price}. ${info.facts}.`; $('#about').textContent = info.note; $('#maplink').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(info.map || [info.address, (info.place || '').split(',')[0]].filter(Boolean).join(', ')); $('#wait').hidden = false; $('#wait').textContent = 'Loading the rooms…'; document.title = info.address + ' in 3D'; $('#rooms').replaceChildren(); $('#strip').replaceChildren(); $('#tags').replaceChildren();
+  document.body.classList.add('open'); if (phone()) { bare(true); wantFull = !isFull() && !!document.fullscreenEnabled; } $('#name').textContent = info.address; $('#facts').textContent = `${info.price}. ${info.facts}. ${info.drive}.`; $('#about').textContent = info.note; $('#maplink').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(info.map || [info.address, (info.place || '').split(',')[0]].filter(Boolean).join(', ')); $('#wait').hidden = false; $('#wait').textContent = 'Loading the rooms…'; document.title = info.address + ' in 3D'; $('#rooms').replaceChildren(); $('#strip').replaceChildren(); $('#tags').replaceChildren();
   scrollTo(0, 0); let d, atlas; try { d = await fetch(url(id, 'home.json')).then(r => r.json()); atlas = d.model ? await modelled(id) : await picture(url(id, 'walls.jpg'), true); } catch (e) { if (mine === opening) $('#wait').textContent = 'This home could not be loaded. Check your connection, then open it again.'; console.error(e); return; }
   if (atlas.light) { const h = atlas; h.dispose = () => { h.light.forEach(t => { t.dispose(); t.image.close?.(); }); for (const m of Object.values(h.mats)) if (m.map) { m.map.dispose(); m.map.image.close?.(); } }; }
   if (mine !== opening) return atlas.dispose(); D = d; D.id = id; D.atlas = atlas; build(d, d.model ? null : atlas); if (d.model) raise(atlas); asPhoto = !d.model; rooms = d.rooms; shots = d.shots; menu(); film();
@@ -316,9 +316,9 @@ function tick(now) { requestAnimationFrame(tick); const dt = Math.min(.05, (now 
 requestAnimationFrame(tick);
 
 // ---------- list of homes ----------
-let sort = 'price'; const num = s => +String(s).replace(/[^\d.]/g, '');
-function cards() { const g = $('#cards'); g.replaceChildren(); for (const h of [...list].sort((a, b) => sort === 'size' ? b.sqft - a.sqft : sort === 'per' ? num(a.price) / a.sqft - num(b.price) / b.sqft : num(a.price) - num(b.price))) {
-    const a = el('a', 'card'); a.href = '#h-' + h.id; const i = el('img'); i.src = url(h.id, 'cover.jpg'); i.alt = ''; i.loading = 'lazy'; i.width = 480; i.height = 320; const p = el('p', 'price', h.price), t = el('h2', '', h.address); a.append(i, p, t, el('p', '', h.place), el('p', '', h.facts)); g.append(a); } }
+let sort = 'saved'; const num = s => +String(s).replace(/[^\d.]/g, '');
+function cards() { const g = $('#cards'); g.replaceChildren(); for (const h of [...list].sort((a, b) => sort === 'saved' ? (a.saved || 99) - (b.saved || 99) || num(a.price) - num(b.price) : sort === 'miles' ? a.miles - b.miles : sort === 'size' ? b.sqft - a.sqft : sort === 'per' ? num(a.price) / a.sqft - num(b.price) / b.sqft : num(a.price) - num(b.price))) {
+    const a = el('a', 'card'); a.href = '#h-' + h.id; const i = el('img'); i.src = url(h.id, 'cover.jpg'); i.alt = ''; i.loading = 'lazy'; i.width = 480; i.height = 320; const p = el('p', 'price', h.price), t = el('h2', '', (h.saved ? h.saved + '. ' : '') + h.address); a.append(i, p, t, el('p', '', h.place), el('p', '', h.facts), el('p', '', h.drive)); g.append(a); } }
 $('#sort').onchange = e => { sort = e.target.value; cards(); }; cards();
 // The home on Google Maps, over the whole window. A page shown inside another site (Claude) may not hold a map, so there the button opens Google Maps itself
 const mapPlace = () => { const h = list.find(h => h.id === location.hash.slice(3)); return h && (h.map || [h.address, (h.place || '').split(',')[0]].filter(Boolean).join(', ')); };
