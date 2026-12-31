@@ -2,7 +2,7 @@ import * as T from 'three';
 import { OrbitControls } from './OrbitControls.js';
 const $ = s => document.querySelector(s), stage = $('#view'), calm = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const el = (t, c, x) => { const e = document.createElement(t); if (c) e.className = c; if (x != null) e.textContent = x; return e; };
-const list = await (await fetch('./homes.json')).json();
+const list = await (await fetch('./homes.json', { cache: 'no-cache' })).json();
 
 // ---------- drawing ----------
 const ren = new T.WebGLRenderer({ antialias: true }); ren.setPixelRatio(Math.min(devicePixelRatio, 2)); stage.prepend(ren.domElement);
