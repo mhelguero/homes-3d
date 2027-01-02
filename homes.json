@@ -1,1 +1,87 @@
-[{"id": "1196834071", "address": "1501 Stallings Drive, Unit 70", "place": "College Station, Sutters Mill", "price": "$147,900", "sqft": 1069, "facts": "2 beds, 1.5 baths, 1,069 sq ft", "note": "No floor plan in the listing: room sizes come from the printed plan of Unit 37, which has the same layout the other way round.", "map": "1501 Stallings Drive, Unit 70, College Station, TX 77840", "at": [30.622885, -96.314703], "miles": 2.0, "drive": "2.0 miles from TexAgs", "saved": 1}, {"id": "1194300406", "address": "2101 Barak Lane, Unit 28", "place": "Bryan, Oak Ridge Condos", "price": "$147,000", "sqft": 1048, "facts": "2 beds, 1.5 baths, 1,048 sq ft", "note": "No floor plan in the listing: sizes are measured from the photos of this unit and of Unit 15, its mirror image, so treat them as estimates.", "map": "2101 Barak Lane, Unit 28, Bryan, TX 77802", "at": [30.652211, -96.331779], "miles": 4.7, "drive": "4.7 miles from TexAgs", "saved": 2}, {"id": "1197532117", "address": "2101 Barak Lane, Unit 15", "place": "Bryan, Oak Ridge Condos", "price": "$149,900", "sqft": 1048, "facts": "2 beds, 1.5 baths, 1,048 sq ft", "note": "No floor plan in the listing: sizes are measured from the photos, so treat them as estimates. The front of the building is modelled on the photo of Unit 28, which has the same design.", "map": "2101 Barak Lane, Unit 15, Bryan, TX 77802", "at": [30.652211, -96.331779], "miles": 4.7, "drive": "4.7 miles from TexAgs", "saved": 3}, {"id": "1158861199", "address": "826 Azalea Court", "place": "College Station, Eastmark", "price": "$234,900", "sqft": 1281, "facts": "3 beds, 2 baths, 1,281 sq ft", "note": "No floor plan or room sizes in the listing: walls are measured from the photos, so sizes are close but not exact. How the hall, baths and bedrooms fit together at the back is a best guess.", "map": "826 Azalea Court, College Station, TX 77840", "at": [30.614276, -96.301891], "miles": 3.2, "drive": "3.2 miles from TexAgs", "saved": 4}, {"id": "1190561248", "address": "1836 W Villa Maria Road", "place": "Bryan, Villas at Westwood Condos", "price": "$204,900", "sqft": 1379, "facts": "3 beds, 2.5 baths, 1,379 sq ft", "note": "No floor plan in the listing: sizes are measured from the photos, so treat them as estimates.", "map": "1836 W Villa Maria Road, Bryan, TX 77807", "at": [30.630114, -96.381548], "miles": 4.1, "drive": "4.1 miles from TexAgs", "saved": 5}, {"id": "1192622138", "address": "1630 Lucky Street", "place": "Bryan, Manor Point", "price": "$225,000", "sqft": 1020, "facts": "3 beds, 2 baths, 1,020 sq ft", "note": "No floor plan in the listing. Only the last two photos show this house; photos 1 to 8 are the builder's samples of a similar one, in other colours outside. This house's garage is on the right, so the sample rooms are built here as their mirror image.", "map": "1630 Lucky Street, Bryan, TX 77803", "at": [30.680904, -96.388757], "miles": 7.5, "drive": "About 7.5 miles from TexAgs", "saved": 6}, {"id": "1184679440", "address": "6115 Gunn Ridge Drive", "place": "College Station, Southern Pointe", "price": "$227,990", "sqft": 1269, "facts": "3 beds, 2 baths, 1,269 sq ft", "note": "Layout from the floor plan in the listing. The indoor photos show a furnished home with the same plan.", "map": "6115 Gunn Ridge Drive, College Station, TX 77845", "at": [30.537095, -96.221799], "miles": 10.4, "drive": "10.4 miles from TexAgs", "saved": 7}, {"id": "26012764", "address": "2709 Silver Oak Drive", "place": "College Station, Sonoma", "price": "$249,900", "sqft": 1132, "facts": "3 beds, 2 baths, 1,132 sq ft", "note": "Walls follow the floor plan in the listing. The furniture is virtual staging, so the home does not come with it. Photo 9 shows a closet that is not on the floor plan, so the model leaves it out. Halls are drawn a little wider than on the plan.", "map": "2709 Silver Oak Drive, College Station, TX 77845", "at": [30.55548, -96.290122], "miles": 5.0, "drive": "5.0 miles from TexAgs", "saved": 8}, {"id": "1194986133", "address": "1501 Stallings Drive, Unit 68", "place": "College Station, Sutters Mill", "price": "$147,900", "sqft": 1184, "facts": "2 beds, 1.5 baths, 1,184 sq ft", "note": "No floor plan in the listing: room sizes come from the printed plan of Unit 37, which has the same layout the other way round.", "map": "1501 Stallings Drive, Unit 68, College Station, TX 77840", "at": [30.622979, -96.314715], "miles": 2.0, "drive": "2.0 miles from TexAgs"}, {"id": "1194012860", "address": "1501 Stallings Drive, Unit 37", "place": "College Station, Sutters Mill", "price": "$149,900", "sqft": 1184, "facts": "2 beds, 2.5 baths, 1,184 sq ft", "note": "Drawn from the floor plan in the listing. The hall is a little wider than printed, to give a normal walkway.", "map": "1501 Stallings Drive, Unit 37, College Station, TX 77840", "at": [30.624052, -96.315864], "miles": 2.0, "drive": "2.0 miles from TexAgs"}, {"id": "1158668584", "address": "2400 Longmire Drive, Unit 303", "place": "College Station, Old Oak Tree Condos", "price": "$185,000", "sqft": 1512, "facts": "3 beds, 2.5 baths, 1,512 sq ft", "note": "No floor plan in the listing, so room sizes and positions were estimated from the photos.", "map": "2400 Longmire Drive, Unit 303, College Station, TX 77845", "at": [30.595197, -96.300521], "miles": 3.7, "drive": "3.7 miles from TexAgs"}, {"id": "1197576834", "address": "10550 Berry Branch Lane", "place": "College Station, Yaupon Trails", "price": "$209,900", "sqft": 995, "facts": "2 beds, 2 baths, 995 sq ft", "note": "No floor plan in the listing: walls are placed from the printed room sizes and the photos, so treat the layout between the rooms as a good guess.", "map": "10550 Berry Branch Lane, College Station, TX 77845", "at": [30.651778, -96.26253], "miles": 6.8, "drive": "6.8 miles from TexAgs"}, {"id": "1193257798", "address": "2731 Chippewa Road", "place": "Bryan, Pleasant Hill", "price": "$226,990", "sqft": 1269, "facts": "3 beds, 2 baths, 1,269 sq ft", "note": "Layout from the floor plan in the listing. The indoor photos show a furnished home with the same plan.", "map": "2731 Chippewa Road, Bryan, TX 77807", "at": [30.672113, -96.42782], "miles": 10.1, "drive": "10.1 miles from TexAgs"}, {"id": "1193777097", "address": "2728 Chippewa Road", "place": "Bryan, Pleasant Hill", "price": "$229,990", "sqft": 1484, "facts": "3 beds, 2 baths, 1,484 sq ft", "note": "Layout from the floor plan in the listing, turned left to right because the photos show the house was built as its mirror image. The front picture is the builder’s drawing of this design.", "map": "2728 Chippewa Road, Bryan, TX 77807", "at": [30.672319, -96.427373], "miles": 10.1, "drive": "10.1 miles from TexAgs"}, {"id": "1190583442", "address": "4106 Tiffany Trail", "place": "College Station, Shenandoah", "price": "$249,900", "sqft": 1205, "facts": "3 beds, 2 baths, 1,205 sq ft", "note": "No floor plan or room sizes in the listing: walls are measured from the photos, so sizes are close but not exact. How the hall, closets and garage fit together is a best guess.", "map": "4106 Tiffany Trail, College Station, TX 77845", "at": [30.56697, -96.271526], "miles": 6.2, "drive": "6.2 miles from TexAgs"}]
+[
+ {
+  "id": "1184679440",
+  "address": "6115 Gunn Ridge Drive",
+  "place": "College Station, Southern Pointe",
+  "price": "$227,990",
+  "sqft": 1269,
+  "facts": "3 beds, 2 baths, 1,269 sq ft",
+  "note": "Layout from the floor plan in the listing. The indoor photos show a furnished home with the same plan.",
+  "map": "6115 Gunn Ridge Drive, College Station, TX 77845",
+  "at": [
+   30.537095,
+   -96.221799
+  ],
+  "miles": 10.4,
+  "drive": "10.4 miles from TexAgs",
+  "saved": 1
+ },
+ {
+  "id": "1192622138",
+  "address": "1630 Lucky Street",
+  "place": "Bryan, Manor Point",
+  "price": "$225,000",
+  "sqft": 1020,
+  "facts": "3 beds, 2 baths, 1,020 sq ft",
+  "note": "No floor plan in the listing. Only the last two photos show this house; photos 1 to 8 are the builder's samples of a similar one, in other colours outside. This house's garage is on the right, so the sample rooms are built here as their mirror image.",
+  "map": "1630 Lucky Street, Bryan, TX 77803",
+  "at": [
+   30.680904,
+   -96.388757
+  ],
+  "miles": 7.5,
+  "drive": "About 7.5 miles from TexAgs",
+  "saved": 2
+ },
+ {
+  "id": "1190561248",
+  "address": "1836 W Villa Maria Road",
+  "place": "Bryan, Villas at Westwood Condos",
+  "price": "$204,900",
+  "sqft": 1379,
+  "facts": "3 beds, 2.5 baths, 1,379 sq ft",
+  "note": "No floor plan in the listing: sizes are measured from the photos, so treat them as estimates.",
+  "map": "1836 W Villa Maria Road, Bryan, TX 77807",
+  "at": [
+   30.630114,
+   -96.381548
+  ],
+  "miles": 4.1,
+  "drive": "4.1 miles from TexAgs",
+  "saved": 3
+ },
+ {
+  "id": "1158861199",
+  "address": "826 Azalea Court",
+  "place": "College Station, Eastmark",
+  "price": "$234,900",
+  "sqft": 1281,
+  "facts": "3 beds, 2 baths, 1,281 sq ft",
+  "note": "No floor plan or room sizes in the listing: walls are measured from the photos, so sizes are close but not exact. How the hall, baths and bedrooms fit together at the back is a best guess.",
+  "map": "826 Azalea Court, College Station, TX 77840",
+  "at": [
+   30.614276,
+   -96.301891
+  ],
+  "miles": 3.2,
+  "drive": "3.2 miles from TexAgs",
+  "saved": 4
+ },
+ {
+  "id": "26012764",
+  "address": "2709 Silver Oak Drive",
+  "place": "College Station, Sonoma",
+  "price": "$249,900",
+  "sqft": 1132,
+  "facts": "3 beds, 2 baths, 1,132 sq ft",
+  "note": "Walls follow the floor plan in the listing. The furniture is virtual staging, so the home does not come with it. Photo 9 shows a closet that is not on the floor plan, so the model leaves it out. Halls are drawn a little wider than on the plan.",
+  "map": "2709 Silver Oak Drive, College Station, TX 77845",
+  "at": [
+   30.55548,
+   -96.290122
+  ],
+  "miles": 5.0,
+  "drive": "5.0 miles from TexAgs",
+  "saved": 5
+ }
+]
